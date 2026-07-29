@@ -1,8 +1,8 @@
 services:
   server1:
     build:
-      context: .
-      dockerfile: server/Dockerfile
+      context: ./cpp_server
+      dockerfile: Dockerfile
     environment:
       PORT: 8081
     networks:
@@ -10,8 +10,8 @@ services:
 
   server2:
     build:
-      context: .
-      dockerfile: server/Dockerfile
+      context: ./cpp_server
+      dockerfile: Dockerfile
     environment:
       PORT: 8082
     networks:
@@ -19,8 +19,8 @@ services:
 
   server3:
     build:
-      context: .
-      dockerfile: server/Dockerfile
+      context: ./cpp_server
+      dockerfile: Dockerfile
     environment:
       PORT: 8083
     networks:

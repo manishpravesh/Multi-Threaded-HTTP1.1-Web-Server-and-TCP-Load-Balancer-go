@@ -33,6 +33,7 @@ Raw HTTP/1.1 web server and TCP load balancer in Java.
 
 - `server`: raw HTTP/1.1 web server using `ServerSocket`, manual parsing, and a fixed worker pool.
 - `loadbalancer`: TCP reverse proxy using round-robin routing and active health checks.
+- `cpp_server`: minimal hand-rolled HTTP/1.1 server in C++ (plain sockets, simple parser).
 
 ## Build
 
@@ -40,14 +41,41 @@ Raw HTTP/1.1 web server and TCP load balancer in Java.
 mvn clean package
 ```
 
+### Build C++ server (optional)
+
+Linux/macOS:
+
+```bash
+mkdir -p cpp_server/build && cd cpp_server/build
+cmake ..
+cmake --build .
+./cpp_server 8081
+```
+
+Windows (PowerShell, Visual Studio / MSVC):
+
+```powershell
+mkdir cpp_server\build; cd cpp_server\build
+cmake ..
+cmake --build . --config Release
+.\Release\cpp_server.exe 8081
+```
+
 ## Run Locally
 
 Start three backend servers:
 
 ```powershell
+# Java backends (existing Java server)
 java -jar server/target/server-1.0-SNAPSHOT.jar --port 8081
 java -jar server/target/server-1.0-SNAPSHOT.jar --port 8082
 java -jar server/target/server-1.0-SNAPSHOT.jar --port 8083
+
+# OR: run the C++ backends (from `cpp_server`)
+mkdir -p cpp_server/build && cd cpp_server/build && cmake .. && cmake --build .
+./cpp_server 8081 &
+./cpp_server 8082 &
+./cpp_server 8083 &
 ```
 
 Start the load balancer:
