@@ -1,0 +1,10 @@
+{
+  "backends": [
+    { "host": "server1", "port": 8081 },
+    { "host": "server2", "port": 8082 },
+    { "host": "server3", "port": 8083 }
+  ],
+  "healthCheckIntervalSeconds": 5,
+  "healthCheckTimeoutSeconds": 2,
+  "threadPoolSize": 20
+}

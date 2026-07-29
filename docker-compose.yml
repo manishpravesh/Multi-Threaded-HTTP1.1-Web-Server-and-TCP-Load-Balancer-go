@@ -1,0 +1,44 @@
+services:
+  server1:
+    build:
+      context: .
+      dockerfile: server/Dockerfile
+    environment:
+      PORT: 8081
+    networks:
+      - app-network
+
+  server2:
+    build:
+      context: .
+      dockerfile: server/Dockerfile
+    environment:
+      PORT: 8082
+    networks:
+      - app-network
+
+  server3:
+    build:
+      context: .
+      dockerfile: server/Dockerfile
+    environment:
+      PORT: 8083
+    networks:
+      - app-network
+
+  loadbalancer:
+    build:
+      context: .
+      dockerfile: loadbalancer/Dockerfile
+    ports:
+      - "8080:8080"
+    depends_on:
+      - server1
+      - server2
+      - server3
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
